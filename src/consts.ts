@@ -93,11 +93,6 @@ export const PROJECTS: Project[] = [
     DESCRIPTION: "Directorio público de agentes de IA, con API abierta.",
     HREF: "https://github.com/datoga/agents-index",
   },
-  {
-    NAME: "datoga-plugins",
-    DESCRIPTION: "Marketplace de plugins para Claude Code.",
-    HREF: "https://github.com/datoga/datoga-plugins",
-  },
 ];
 
 // ============================================
