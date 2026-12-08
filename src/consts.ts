@@ -1,4 +1,4 @@
-import type { Site, Metadata, Socials, Bio, Project, NavLink } from "@types";
+import type { Site, Metadata, Socials, Bio, Project, Talk, NavLink } from "@types";
 
 // ============================================
 // 🔧 SITE CONFIGURATION
@@ -78,6 +78,10 @@ export const NAV_LINKS: NavLink[] = [
     HREF: "#proyectos",
   },
   {
+    NAME: "Charlas",
+    HREF: "#charlas",
+  },
+  {
     NAME: "Contacto",
     HREF: "#contacto",
   },
@@ -92,6 +96,27 @@ export const PROJECTS: Project[] = [
     NAME: "agents.index",
     DESCRIPTION: "Directorio público de agentes de IA, con API abierta.",
     HREF: "https://github.com/datoga/agents-index",
+  },
+];
+
+// ============================================
+// 🎤 TALKS
+// ============================================
+
+export const TALKS: Talk[] = [
+  {
+    NAME: "Arquitectura de alto rendimiento orientada a eventos con Go y Kafka",
+    DESCRIPTION: "Cómo diseñar y construir una arquitectura orientada a eventos con Go y Kafka, exprimiendo productores y consumidores para maximizar la eficiencia.",
+    HREF: "https://www.youtube.com/watch?v=OB-FtgCnQ7w",
+    EVENT: "VLCTechFest",
+    YEAR: "2022",
+  },
+  {
+    NAME: "Haciendo QA a la velocidad de la luz",
+    DESCRIPTION: "Con Carlos Sánchez: cómo llevar un ticket desde desarrollo hasta producción en menos de una hora manteniendo una alta calidad. QA como filosofía, no como un puesto o un equipo.",
+    HREF: "https://www.youtube.com/watch?v=Gh4DE8MD9ls",
+    EVENT: "VLC Testing",
+    YEAR: "2022",
   },
 ];
 
