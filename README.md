@@ -1,46 +1,32 @@
-# Astro Starter Kit: Basics
+# datoga.es
+
+Página personal de David Torres — Senior Software Engineer, AI Agents en Aircall.
+
+Una única página estática construida con [Astro](https://astro.build) (plantilla astro-nano) y Tailwind CSS, publicada en GitHub Pages desde este repositorio.
+
+## Desarrollo local
 
 ```sh
-npm create astro@latest -- --template basics
+npm ci
+npm run dev      # http://localhost:4321
+npm run build    # genera ./dist
+npm run preview  # previsualiza el build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Despliegue
 
-## 🚀 Project Structure
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run build` y despliegue de `./dist` a GitHub Pages. El dominio personalizado es `datoga.es` (`public/CNAME`).
 
-Inside of your Astro project, you'll see the following folders and files:
+Los cambios se revisan en rama —con `npm run dev` en local o una preview de Vercel— antes de fusionar a `main`: nada se publica en datoga.es hasta el merge.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Estructura
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- `src/pages/index.astro` — la única página: hero, sobre mí, proyectos y contacto.
+- `src/consts.ts` — contenido editable: bio, rol, proyectos y enlaces sociales.
+- `src/components/`, `src/layouts/` — componentes y layout (astro-nano).
+- `public/` — `CNAME`, `david.jpg` y `favicon.svg`.
 
-## 🧞 Commands
+## Notas
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Astro 5.x (5.16.x). No se migró a Astro 6/7: `@astrojs/tailwind` solo admite Astro ^3–^5 y la migración a Tailwind 4 implicaría reescribir la integración de estilos y subir Node a 22+.
+- `@astrojs/mdx` y `@astrojs/rss` están instalados pero no se usan (no hay contenido MDX ni feed); quitarlos del `package.json` requiere regenerar `package-lock.json` con `npm install`.
