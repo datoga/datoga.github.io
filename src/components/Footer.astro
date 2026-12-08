@@ -2,7 +2,15 @@
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+import { getContent, type Locale } from "@i18n/ui";
 import BackToTop from "@components/BackToTop.astro";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { sectionIds } = getContent(locale);
 ---
 
 <footer class="animate">
@@ -15,7 +23,7 @@ import BackToTop from "@components/BackToTop.astro";
     <div class="flex justify-between items-center">
       <div>
         &copy; {new Date().getFullYear()}{" | "}
-        <Link href="#contacto">{SITE.NAME}</Link>
+        <Link href={`#${sectionIds.contact}`}>{SITE.NAME}</Link>
       </div>
       <div class="flex flex-wrap gap-1 items-center">
         <button

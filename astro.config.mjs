@@ -4,7 +4,24 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://datoga.es",
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: "es",
+        locales: {
+          es: "es",
+          en: "en",
+        },
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
