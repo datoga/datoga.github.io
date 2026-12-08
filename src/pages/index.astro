@@ -10,6 +10,7 @@ import {
   LOCATION,
   EXPERIENCE,
   PROJECTS,
+  TALKS,
   SOCIALS,
   SITE,
   CONTACT_TEXT,
@@ -75,6 +76,35 @@ import {
 									{project.NAME} <span aria-hidden="true">→</span>
 								</p>
 								<p class="mt-1">{project.DESCRIPTION}</p>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<!-- Charlas -->
+		<section id="charlas" class="mt-16 space-y-6">
+			<h2 class="animate text-xl font-semibold text-black dark:text-white">
+				Charlas
+			</h2>
+			<ul class="space-y-4">
+				{
+					TALKS.map((talk) => (
+						<li class="animate">
+							<a
+								href={talk.HREF}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="block p-5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-300"
+							>
+								<p class="text-sm text-black/60 dark:text-white/60">
+									{talk.EVENT} · {talk.YEAR}
+								</p>
+								<p class="mt-1 text-black dark:text-white font-semibold">
+									{talk.NAME} <span aria-hidden="true">→</span>
+								</p>
+								<p class="mt-1">{talk.DESCRIPTION}</p>
 							</a>
 						</li>
 					))
