@@ -2,51 +2,148 @@
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import Link from "@components/Link.astro";
-import { HOME, BIO, FEATURED_VIDEO, PROMO } from "@consts";
+import SocialIcon from "@components/SocialIcon.astro";
+import {
+  HOME,
+  BIO,
+  ROLE,
+  LOCATION,
+  EXPERIENCE,
+  PROJECTS,
+  TALKS,
+  SOCIALS,
+  SITE,
+  CONTACT_TEXT,
+} from "@consts";
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
 	<Container>
+		<!-- Hero -->
 		<div class="flex flex-col sm:flex-row gap-6 items-start">
-			<img 
-				src="/david.jpg" 
+			<img
+				src="/david.jpg"
 				alt="David Torres"
-				class="animate w-32 h-32 rounded-full object-cover border-2 border-black/10 dark:border-white/10 flex-shrink-0"
+				class="animate w-36 h-36 rounded-full object-cover border-2 border-black/10 dark:border-white/10 flex-shrink-0"
 			/>
 			<div>
-				<h1 class="animate text-xl font-semibold text-black dark:text-white">
-					{BIO.GREETING}
-					<span class="text-xl">{BIO.EMOJI}</span>
+				<h1 class="animate text-3xl font-semibold text-black dark:text-white">
+					David Torres
 				</h1>
-				<blockquote class="animate mt-3 pl-4 border-l-2 border-black/20 dark:border-white/30 italic text-lg" set:html={BIO.PARAGRAPHS[0]} />
+				<p class="animate mt-2 text-lg font-medium text-black/80 dark:text-white/85">
+					{ROLE}
+				</p>
+				<p class="animate mt-1 text-black/60 dark:text-white/60">
+					{LOCATION} · {EXPERIENCE}
+				</p>
+				<p class="animate mt-4 text-lg">
+					{BIO.GREETING}
+					<span class="text-lg">{BIO.EMOJI}</span>
+				</p>
 			</div>
 		</div>
-		<article class="space-y-4 mt-8">
-			{
-				BIO.PARAGRAPHS.slice(1).map((paragraph) => (
-					<p class="animate" set:html={paragraph} />
-				))
-			}
-		</article>
-		<div class="space-y-16 mt-16">
 
-			{
-				PROMO.ENABLED && (
-					<section class="animate">
-						<a
-							href={PROMO.LINK_HREF}
-							class="block p-6 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-300"
-						>
-							<p class="text-black dark:text-white font-semibold">
-								{PROMO.TEXT}
-							</p>
-							<p class="mt-2 underline underline-offset-2">
-								{PROMO.LINK_TEXT} →
-							</p>
-						</a>
-					</section>
-				)
-			}
-		</div>
+		<!-- Sobre mí -->
+		<section id="sobre-mi" class="mt-16 space-y-4">
+			<h2 class="animate text-xl font-semibold text-black dark:text-white">
+				Sobre mí
+			</h2>
+			<article class="space-y-4">
+				{
+					BIO.PARAGRAPHS.map((paragraph) => (
+						<p class="animate" set:html={paragraph} />
+					))
+				}
+			</article>
+		</section>
+
+		<!-- Proyectos -->
+		<section id="proyectos" class="mt-16 space-y-6">
+			<h2 class="animate text-xl font-semibold text-black dark:text-white">
+				Proyectos
+			</h2>
+			<ul class="space-y-4">
+				{
+					PROJECTS.map((project) => (
+						<li class="animate">
+							<a
+								href={project.HREF}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="block p-5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-300"
+							>
+								<p class="text-black dark:text-white font-semibold">
+									{project.NAME} <span aria-hidden="true">→</span>
+								</p>
+								<p class="mt-1">{project.DESCRIPTION}</p>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<!-- Charlas -->
+		<section id="charlas" class="mt-16 space-y-6">
+			<h2 class="animate text-xl font-semibold text-black dark:text-white">
+				Charlas
+			</h2>
+			<ul class="space-y-4">
+				{
+					TALKS.map((talk) => (
+						<li class="animate">
+							<a
+								href={talk.HREF}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="block p-5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-300"
+							>
+								<p class="text-sm text-black/60 dark:text-white/60">
+									{talk.EVENT} · {talk.YEAR}
+								</p>
+								<p class="mt-1 text-black dark:text-white font-semibold">
+									{talk.NAME} <span aria-hidden="true">→</span>
+								</p>
+								<p class="mt-1">{talk.DESCRIPTION}</p>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<!-- Contacto -->
+		<section id="contacto" class="mt-16 space-y-6">
+			<h2 class="animate text-xl font-semibold text-black dark:text-white">
+				Contacto
+			</h2>
+			<p class="animate">{CONTACT_TEXT}</p>
+			<ul class="animate flex flex-wrap gap-4">
+				{
+					SOCIALS.map((SOCIAL) => (
+						<li>
+							<a
+								href={SOCIAL.HREF}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}
+								class="flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors duration-300"
+							>
+								<SocialIcon name={SOCIAL.NAME} />
+								<span class="capitalize">{SOCIAL.NAME}</span>
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<Link
+						href={`mailto:${SITE.EMAIL}`}
+						aria-label={`Email ${SITE.NAME}`}
+					>
+						✉️ {SITE.EMAIL}
+					</Link>
+				</li>
+			</ul>
+		</section>
 	</Container>
 </PageLayout>
