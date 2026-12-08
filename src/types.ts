@@ -25,6 +25,14 @@ export type Project = {
   HREF: string;
 };
 
+export type Talk = {
+  NAME: string;
+  DESCRIPTION: string;
+  HREF: string;
+  EVENT: string;
+  YEAR: string;
+};
+
 export type NavLink = {
   NAME: string;
   HREF: string;
