@@ -32,13 +32,13 @@ body {
 }
 
 header {
-  @apply fixed top-0 left-0 right-0 z-50 py-5;
+  @apply sticky top-0 left-0 right-0 z-50 py-5;
   @apply bg-stone-100/75 dark:bg-stone-900/25;
   @apply backdrop-blur-sm saturate-200;
 }
 
 main {
-  @apply flex-1 py-24;
+  @apply flex-1 pt-12 pb-24;
 }
 
 footer {
@@ -51,9 +51,15 @@ article {
   @apply prose-headings:text-black prose-headings:dark:text-white;
 }
 
-/* Anchor sections sit below the fixed header */
+/* Anchor sections sit below the sticky header, which is taller on mobile when the nav wraps */
 section[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 9rem;
+}
+
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 @layer utilities {
